@@ -8,7 +8,13 @@ import { withBase } from '../../lib/url';
     <h2 id="faixa-titulo">Construtoras parceiras</h2>
     <p class="faixa__lead">A DP Imóveis trabalha em parceria com as construtoras abaixo.</p>
     <ul class="faixa__names">
-      {builders.map((name) => <li>{name}</li>)}
+      {
+        builders.map((b) => (
+          <li>
+            <a href={withBase(`/construtoras#${b.slug}`)}>{b.name}</a>
+          </li>
+        ))
+      }
     </ul>
     <a class="faixa__link" href={withBase('/construtoras')}>Conhecer as construtoras</a>
   </div>
@@ -38,12 +44,26 @@ import { withBase } from '../../lib/url';
     padding: 0;
   }
 
-  .faixa__names li {
-    padding: 8px 18px;
+  .faixa__names a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 18px;
     border: 1px solid var(--color-secondary);
     border-radius: 999px;
     color: var(--color-neutral-200);
     font-weight: 600;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  .faixa__names a:hover {
+    background: var(--color-white);
+    color: var(--color-primary);
+  }
+
+  .faixa__names a:focus-visible,
+  .faixa__link:focus-visible {
+    outline-color: var(--color-white);
   }
 
   .faixa__link {
@@ -52,9 +72,5 @@ import { withBase } from '../../lib/url';
     min-height: 44px;
     color: var(--color-white);
     font-weight: 600;
-  }
-
-  .faixa__link:focus-visible {
-    outline-color: var(--color-white);
   }
 </style>

@@ -1,9 +1,10 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/sections/PageHero.astro';
-import { builders, builderText, messages, whatsappUrl } from '../config/content';
+import { builders, messages, whatsappUrl } from '../config/content';
 import { site } from '../config/site';
 import { breadcrumbJsonLd } from '../lib/seo';
+import { isProduction, withBase } from '../lib/url';
 
 const jsonLd = [
   breadcrumbJsonLd(site, [
@@ -15,71 +16,235 @@ const jsonLd = [
 
 <BaseLayout
   title="Construtoras parceiras | DP Imóveis"
-  description="Conheça as construtoras parceiras da DP Imóveis e fale pelo WhatsApp para saber quais opções combinam com o seu perfil."
+  description="Conheça as construtoras parceiras da DP Imóveis, com um resumo da história e da atuação de cada uma, e fale pelo WhatsApp sobre as opções."
   jsonLd={jsonLd}
 >
   <PageHero
     title="Construtoras parceiras"
-    lead="A DP Imóveis trabalha em parceria com estas construtoras. Fale com a DP Imóveis para conhecer as opções de cada uma que combinam com o seu perfil."
+    lead="A DP Imóveis trabalha em parceria com estas construtoras. Conheça a história e a atuação de cada uma e fale com a DP Imóveis sobre as opções que combinam com o seu perfil."
   />
 
   <section class="section">
     <div class="container">
-      <ul class="grid">
+      {
+        !isProduction && (
+          <p class="builders__preview" role="note">
+            Prévia: logos e imagens são sugestões tiradas dos sites oficiais e dependem de autorização de cada construtora.
+          </p>
+        )
+      }
+
+      <ul class="builders">
         {
-          builders.map((name, i) => (
-            <li class="card reveal" style={`--d:${i % 3}`}>
-              <h2>{name}</h2>
-              <p>{builderText}</p>
-              <a
-                class="btn btn-secondary"
-                href={whatsappUrl(messages.builder(name))}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Perguntar sobre a {name}
-              </a>
+          builders.map((b, i) => (
+            <li class="builder reveal" id={b.slug} aria-labelledby={`${b.slug}-nome`}>
+              <div class={`builder__logo builder__logo--${b.logo.tone}`}>
+                <img
+                  src={withBase(b.logo.src)}
+                  alt={`Logo da ${b.name}`}
+                  width={b.logo.width}
+                  height={b.logo.height}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+
+              <div class="builder__gallery">
+                {b.images.map((image) => (
+                  <img
+                    src={withBase(image.src)}
+                    alt={image.alt}
+                    width={image.width}
+                    height={image.height}
+                    loading={i === 0 ? 'eager' : 'lazy'}
+                    decoding="async"
+                  />
+                ))}
+              </div>
+
+              <div class="builder__text">
+                <h2 id={`${b.slug}-nome`}>{b.name}</h2>
+                <p class="builder__kicker">{b.kicker}</p>
+                <p>{b.history}</p>
+                <p>{b.activity}</p>
+                <a
+                  class="btn btn-secondary"
+                  href={whatsappUrl(messages.builder(b.name))}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Perguntar sobre a {b.name}
+                </a>
+              </div>
             </li>
           ))
         }
       </ul>
+
+      <p class="builders__note">
+        Informações do site oficial de cada construtora, consultadas em dezembro de 2026. Imagens ilustrativas, de material divulgado pelas próprias construtoras.
+      </p>
     </div>
   </section>
 </BaseLayout>
 
 <style>
-  .grid {
+  .builders {
     list-style: none;
     margin: 0;
     padding: 0;
     display: grid;
-    gap: var(--space-3);
-    grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+    gap: var(--space-6);
   }
 
-  .card {
+  .builders__preview {
+    margin: 0 0 var(--space-4);
+    padding: var(--space-2);
+    border-left: 4px solid var(--color-accent);
+    background: var(--color-neutral-100);
+    color: var(--color-neutral-700);
+    font-size: var(--text-small);
+  }
+
+  .builders__note {
+    margin: var(--space-6) 0 0;
+    color: var(--color-neutral-500);
+    font-size: var(--text-small);
+    max-width: 70ch;
+  }
+
+  /* Bloco vertical: logo, imagens e resumo. Celular em coluna; a partir de 900px, imagens ao lado do texto, alternando o lado. */
+  .builder {
+    display: grid;
+    gap: var(--space-3);
+    grid-template-areas: 'logo' 'gallery' 'text';
+    scroll-margin-top: 96px;
+    background: var(--color-white);
+    border: 1px solid var(--color-neutral-200);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-soft);
+    overflow: hidden;
+  }
+
+  .builder__logo {
+    grid-area: logo;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 104px;
+    padding: var(--space-2) var(--space-3);
+  }
+
+  .builder__logo--dark {
+    background: var(--color-neutral-900);
+  }
+
+  .builder__logo--light {
+    background: var(--color-neutral-100);
+  }
+
+  .builder__logo img {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: min(240px, 100%);
+    max-height: 56px;
+  }
+
+  .builder__gallery {
+    grid-area: gallery;
+    display: grid;
+    gap: var(--space-1);
+    grid-template-columns: 1fr 1fr;
+    padding: 0 var(--space-3);
+  }
+
+  .builder__gallery img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: var(--radius-md);
+    background: var(--color-neutral-200);
+    object-fit: cover;
+    aspect-ratio: 1 / 1;
+  }
+
+  .builder__gallery img:first-child {
+    grid-column: 1 / -1;
+    aspect-ratio: 16 / 10;
+  }
+
+  .builder__text {
+    grid-area: text;
     display: flex;
     flex-direction: column;
     gap: var(--space-1);
-    padding: var(--space-4) var(--space-3);
-    background: var(--color-white);
-    border: 1px solid var(--color-neutral-200);
-    border-top: 4px solid var(--color-primary);
-    border-radius: var(--radius-lg);
+    padding: 0 var(--space-3) var(--space-4);
   }
 
-  .card h2 {
+  .builder__text h2 {
     margin: 0;
-    font-size: 1.5rem;
+    font-size: 1.75rem;
   }
 
-  .card p {
-    flex: 1;
-    margin: 0 0 var(--space-2);
-    color: var(--color-neutral-500);
+  .builder__text p {
+    margin: 0;
   }
 
-  .card .btn {
+  .builder__text .builder__kicker {
+    margin-bottom: var(--space-1);
+    color: var(--color-accent);
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .builder__text .btn {
     align-self: flex-start;
+    margin-top: var(--space-2);
+  }
+
+  @media (min-width: 900px) {
+    .builder {
+      gap: 0;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+      grid-template-areas: 'logo gallery' 'text gallery';
+      grid-template-rows: auto 1fr;
+    }
+
+    .builder:nth-child(even) {
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      grid-template-areas: 'gallery logo' 'gallery text';
+    }
+
+    .builder__logo {
+      justify-content: flex-start;
+      min-height: 120px;
+      padding: var(--space-3) var(--space-4);
+    }
+
+    .builder__text {
+      justify-content: flex-start;
+      padding: var(--space-4);
+    }
+
+    .builder__gallery {
+      grid-template-columns: 1.3fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      padding: var(--space-2);
+      min-height: 460px;
+    }
+
+    .builder__gallery img,
+    .builder__gallery img:first-child {
+      aspect-ratio: auto;
+      min-height: 0;
+    }
+
+    .builder__gallery img:first-child {
+      grid-column: 1;
+      grid-row: 1 / span 2;
+    }
   }
 </style>
