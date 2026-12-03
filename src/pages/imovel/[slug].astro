@@ -68,6 +68,9 @@ const photos = listing.images.map((src) => {
   };
 });
 
+// A foto principal ocupa a largura toda no celular e cerca de 800px no desktop: telas menores recebem a versao de 800w.
+const heroSizes = '(min-width: 900px) 800px, 100vw';
+
 const jsonLd = [
   breadcrumbJsonLd(site, [
     { name: 'Início', path: '/' },
@@ -111,9 +114,11 @@ const jsonLd = [
                     >
                       {isOpt ? (
                         <picture>
-                          {first && photo.detailAvif && <source type="image/avif" srcset={photo.detailAvif} />}
+                          {first && photo.detailAvif && photo.thumbAvif && (
+                            <source type="image/avif" srcset={`${photo.thumbAvif} 800w, ${photo.detailAvif} 1400w`} sizes={heroSizes} />
+                          )}
                           {first ? (
-                            <source type="image/webp" srcset={photo.detail} />
+                            <source type="image/webp" srcset={`${photo.thumb} 800w, ${photo.detail} 1400w`} sizes={heroSizes} />
                           ) : (
                             <>
                               {photo.thumbAvif && (
