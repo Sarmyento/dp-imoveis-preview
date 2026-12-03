@@ -1,0 +1,78 @@
+---
+import Divider from './Divider.astro';
+import { site } from '../../config/site';
+import { messages, whatsappUrl } from '../../config/content';
+---
+
+{/* Hero compacto, alinhado a esquerda, sem foto (A20 pendente). Sem animacao: e o candidato a LCP. */}
+<section class="hero" aria-labelledby="hero-titulo">
+  <div class="container hero__inner">
+    <h1 id="hero-titulo">{site.tagline}</h1>
+    <Divider tone="dark" />
+    <p class="hero__lead">{site.supportingLine}</p>
+    <div class="hero__actions">
+      <a class="btn btn-light" href="#imoveis">Buscar imóveis</a>
+      <a class="btn btn-outline-light" href={whatsappUrl(messages.general)} target="_blank" rel="noopener noreferrer">
+        Falar no WhatsApp
+      </a>
+    </div>
+    <p class="hero__region">Belo Horizonte (Centro-Sul) e Nova Lima</p>
+  </div>
+</section>
+
+<style>
+  .hero {
+    background: var(--color-primary);
+    color: var(--color-white);
+    /* espaco extra embaixo: o cartao de busca sobe sobre a borda do hero */
+    padding: var(--space-6) 0 calc(var(--space-8) + 88px);
+  }
+
+  .hero__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-3);
+  }
+
+  h1 {
+    margin: 0;
+    max-width: 18ch;
+    color: var(--color-white);
+    font-size: clamp(1.9rem, 6vw, 3.4rem);
+    letter-spacing: 0.04em;
+  }
+
+  .hero__lead {
+    margin: 0;
+    max-width: 52ch;
+    color: var(--color-neutral-200);
+    font-size: 1.1rem;
+  }
+
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  .hero__region {
+    margin: 0;
+    color: var(--color-secondary);
+    font-size: var(--text-small);
+    letter-spacing: 0.08em;
+  }
+
+  @media (max-width: 560px) {
+    .hero {
+      padding: var(--space-4) 0 calc(var(--space-6) + 64px);
+    }
+    .hero__actions {
+      width: 100%;
+      flex-direction: column;
+    }
+    .hero__actions .btn {
+      width: 100%;
+    }
+  }
+</style>

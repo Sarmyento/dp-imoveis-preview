@@ -1,0 +1,47 @@
+---
+/**
+ * Logo da DP Imoveis em SVG inline (texto em curvas, sem dependencia de fonte).
+ * Decorativo: o nome acessivel vem do link que o envolve (aria-label no <a>).
+ * Compacto = sem descritor (cabecalho). Completo = com descritor (rodape).
+ */
+import lightFull from '../../../public/logo/dp-imoveis-logo-light.svg?raw';
+import darkFull from '../../../public/logo/dp-imoveis-logo-dark.svg?raw';
+import lightCompact from '../../../public/logo/dp-imoveis-logo-compacto-light.svg?raw';
+import darkCompact from '../../../public/logo/dp-imoveis-logo-compacto-dark.svg?raw';
+
+interface Props {
+  variant?: 'full' | 'compact';
+  tone?: 'light' | 'dark';
+  class?: string;
+}
+
+const { variant = 'compact', tone = 'light', class: className } = Astro.props;
+
+const sources = {
+  'full-light': lightFull,
+  'full-dark': darkFull,
+  'compact-light': lightCompact,
+  'compact-dark': darkCompact,
+} as const;
+
+// Recorta a margem do arquivo para o logo ocupar a largura que o CSS der.
+const viewBox = variant === 'compact' ? '66 30 268 70' : '66 30 268 94';
+const svg = sources[`${variant}-${tone}`]
+  .trim()
+  .replace(/viewBox="[^"]*"/, `viewBox="${viewBox}"`)
+  .replace(/ role="img" aria-label="[^"]*"/, ' aria-hidden="true" focusable="false"');
+---
+
+<span class:list={['brand-logo', className]} set:html={svg} />
+
+<style is:global>
+  .brand-logo {
+    display: block;
+    line-height: 0;
+  }
+  .brand-logo svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+</style>

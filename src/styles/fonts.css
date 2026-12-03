@@ -1,0 +1,7 @@
+/* Self-host via Fontsource, sem Google Fonts CDN (defaults-perf-seo-astro).
+   Cinzel 600: titulos curtos. Source Sans 3 400/600/700: texto, botoes e rotulos.
+   Preload so de Cinzel 600 e Source Sans 3 400 (ver BaseLayout). */
+@import '@fontsource/cinzel/latin-600.css';
+@import '@fontsource/source-sans-3/latin-400.css';
+@import '@fontsource/source-sans-3/latin-600.css';
+@import '@fontsource/source-sans-3/latin-700.css';

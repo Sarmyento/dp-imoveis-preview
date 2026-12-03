@@ -1,0 +1,88 @@
+---
+import { method } from '../../config/content';
+import { withBase } from '../../lib/url';
+---
+
+<section class="metodo section" aria-labelledby="metodo-titulo">
+  <div class="container">
+    <header class="metodo__head reveal">
+      <h2 id="metodo-titulo">{method.title}</h2>
+      <p>{method.lead}</p>
+    </header>
+
+    <ol class="metodo__steps">
+      {
+        method.steps.map((step, i) => (
+          <li class="metodo__step reveal" style={`--d:${i}`}>
+            <span class="metodo__num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+            <h3>{step.title}</h3>
+            <p>{step.text}</p>
+          </li>
+        ))
+      }
+    </ol>
+
+    <p class="metodo__more reveal">
+      <a href={withBase('/avaliacao')}>Como funciona a avaliação</a>
+    </p>
+  </div>
+</section>
+
+<style>
+  .metodo {
+    background: var(--color-white);
+  }
+
+  .metodo__head p {
+    color: var(--color-neutral-500);
+    max-width: 52ch;
+  }
+
+  .metodo__steps {
+    list-style: none;
+    margin: var(--space-4) 0 0;
+    padding: 0;
+    display: grid;
+    gap: var(--space-4);
+    grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+  }
+
+  .metodo__step {
+    padding-top: var(--space-3);
+    border-top: 1px solid var(--color-secondary);
+  }
+
+  .metodo__num {
+    display: block;
+    margin-bottom: var(--space-1);
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 2rem;
+    letter-spacing: 0.06em;
+    color: var(--color-accent);
+  }
+
+  .metodo__step h3 {
+    font-family: var(--font-body);
+    font-weight: 700;
+    letter-spacing: 0;
+    font-size: 1.15rem;
+    color: var(--color-neutral-900);
+  }
+
+  .metodo__step p {
+    margin: 0;
+    color: var(--color-neutral-500);
+  }
+
+  .metodo__more {
+    margin: var(--space-4) 0 0;
+  }
+
+  .metodo__more a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-weight: 600;
+  }
+</style>

@@ -1,0 +1,19 @@
+---
+/** GA4 / Meta: ativar via PUBLIC_GA4_ID no .env (Cloudflare Pages). */
+import { isProduction } from '../../lib/url';
+const ga4 = isProduction ? import.meta.env.PUBLIC_GA4_ID : undefined;
+---
+
+{ga4 && (
+  <>
+    <script async src={`https://www.googletagmanager.com/gtag/js?id=${ga4}`}></script>
+    <script is:inline define:vars={{ ga4 }}>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag('js', new Date());
+      gtag('config', ga4);
+    </script>
+  </>
+)}

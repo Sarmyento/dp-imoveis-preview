@@ -1,0 +1,340 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- MOCK SO PARA DESENVOLVIMENTO. Dados e fotos ficticios. O build de CI/Cloudflare falha sem o feed real (LISTINGS_FEED_URL); nunca publicar este arquivo. -->
+<listings generated="2026-12-01" source="mock-local">
+  <listing>
+    <id>EX-001</id>
+    <title>Apartamento de exemplo, 3 quartos</title>
+    <neighborhood>Savassi</neighborhood>
+    <city>Belo Horizonte</city>
+    <state>MG</state>
+    <price>R$ 1.250.000</price>
+    <price_value>1250000</price_value>
+    <condominio_fee>R$ 1.480</condominio_fee>
+    <iptu_fee>R$ 520</iptu_fee>
+    <bedrooms>3</bedrooms>
+    <suites>1</suites>
+    <area>112</area>
+    <parking>2</parking>
+    <type>Apartamento</type>
+    <image>/images/listings/mock/exemplo-1-apto.jpg</image>
+    <images>/images/listings/mock/exemplo-1-apto.jpg|/images/listings/mock/exemplo-2-casa.jpg|/images/listings/mock/exemplo-3-cobertura.jpg</images>
+    <description>Imóvel fictício usado apenas para testar o layout do site. Descrição, medidas e valores não correspondem a nenhum imóvel real.
+
+O texto real vem do cadastro no CRM.</description>
+    <features>Exemplo de característica|Outra característica</features>
+    <amenities>Exemplo de comodidade</amenities>
+    <featured>true</featured>
+  </listing>
+  <listing>
+    <id>EX-002</id>
+    <title>Apartamento de exemplo, 2 quartos</title>
+    <neighborhood>Funcionários</neighborhood>
+    <city>Belo Horizonte</city>
+    <state>MG</state>
+    <price>R$ 890.000</price>
+    <price_value>890000</price_value>
+    <condominio_fee>R$ 1.120</condominio_fee>
+    <iptu_fee>R$ 360</iptu_fee>
+    <bedrooms>2</bedrooms>
+    <suites>1</suites>
+    <area>78</area>
+    <parking>1</parking>
+    <type>Apartamento</type>
+    <image>/images/listings/mock/exemplo-1-apto.jpg</image>
+    <images>/images/listings/mock/exemplo-1-apto.jpg|/images/listings/mock/exemplo-2-casa.jpg|/images/listings/mock/exemplo-3-cobertura.jpg</images>
+    <description>Imóvel fictício usado apenas para testar o layout do site. Descrição, medidas e valores não correspondem a nenhum imóvel real.
+
+O texto real vem do cadastro no CRM.</description>
+    <features>Exemplo de característica|Outra característica</features>
+    <amenities>Exemplo de comodidade</amenities>
+    <featured>false</featured>
+  </listing>
+  <listing>
+    <id>EX-003</id>
+    <title>Casa de exemplo, 4 quartos</title>
+    <neighborhood>Vale do Sereno</neighborhood>
+    <city>Nova Lima</city>
+    <state>MG</state>
+    <price>R$ 2.450.000</price>
+    <price_value>2450000</price_value>
+    <condominio_fee></condominio_fee>
+    <iptu_fee>R$ 1.150</iptu_fee>
+    <bedrooms>4</bedrooms>
+    <suites>3</suites>
+    <area>320</area>
+    <parking>4</parking>
+    <type>Casa</type>
+    <image>/images/listings/mock/exemplo-2-casa.jpg</image>
+    <images>/images/listings/mock/exemplo-2-casa.jpg|/images/listings/mock/exemplo-1-apto.jpg|/images/listings/mock/exemplo-3-cobertura.jpg</images>
+    <description>Imóvel fictício usado apenas para testar o layout do site. Descrição, medidas e valores não correspondem a nenhum imóvel real.
+
+O texto real vem do cadastro no CRM.</description>
+    <features>Exemplo de característica|Outra característica</features>
+    <amenities>Exemplo de comodidade</amenities>
+    <featured>true</featured>
+  </listing>
+  <listing>
+    <id>EX-004</id>
+    <title>Cobertura de exemplo, 4 quartos</title>
+    <neighborhood>Lourdes</neighborhood>
+    <city>Belo Horizonte</city>
+    <state>MG</state>
+    <price>R$ 3.890.000</price>
+    <price_value>3890000</price_value>
+    <condominio_fee>R$ 3.200</condominio_fee>
+    <iptu_fee>R$ 1.980</iptu_fee>
+    <bedrooms>4</bedrooms>
+    <suites>4</suites>
+    <area>310</area>
+    <parking>4</parking>
+    <type>Cobertura</type>
+    <image>/images/listings/mock/exemplo-3-cobertura.jpg</image>
+    <images>/images/listings/mock/exemplo-3-cobertura.jpg|/images/listings/mock/exemplo-1-apto.jpg|/images/listings/mock/exemplo-2-casa.jpg</images>
+    <description>Imóvel fictício usado apenas para testar o layout do site. Descrição, medidas e valores não correspondem a nenhum imóvel real.
+
+O texto real vem do cadastro no CRM.</description>
+    <features>Exemplo de característica|Outra característica</features>
+    <amenities>Exemplo de comodidade</amenities>
+    <featured>false</featured>
+  </listing>
+  <listing>
+    <id>EX-005</id>
+    <title>Terreno de exemplo em condomínio</title>
+    <neighborhood>Vila da Serra</neighborhood>
+    <city>Nova Lima</city>
+    <state>MG</state>
+    <price>R$ 780.000</price>
+    <price_value>780000</price_value>
+    <condominio_fee>R$ 950</condominio_fee>
+    <iptu_fee>R$ 410</iptu_fee>
+    <bedrooms>0</bedrooms>
+    <suites>0</suites>
+    <area>600</area>
+    <parking>0</parking>
+    <type>Terreno</type>
+    <image>/images/listings/mock/exemplo-4-terreno.jpg</image>
+    <images>/images/listings/mock/exemplo-4-terreno.jpg|/images/listings/mock/exemplo-1-apto.jpg|/images/listings/mock/exemplo-2-casa.jpg</images>
+    <description>Imóvel fictício usado apenas para testar o layout do site. Descrição, medidas e valores não correspondem a nenhum imóvel real.
+
+O texto real vem do cadastro no CRM.</description>
+    <features>Exemplo de característica|Outra característica</features>
+    <amenities>Exemplo de comodidade</amenities>
+    <featured>false</featured>
+  </listing>
+  <listing>
+    <id>EX-006</id>
+    <title>Sala comercial de exemplo</title>
+    <neighborhood>Santo Agostinho</neighborhood>
+    <city>Belo Horizonte</city>
+    <state>MG</state>
+    <price>R$ 520.000</price>
+    <price_value>520000</price_value>
+    <condominio_fee>R$ 780</condominio_fee>
+    <iptu_fee>R$ 240</iptu_fee>
+    <bedrooms>0</bedrooms>
+    <suites>0</suites>
+    <area>45</area>
+    <parking>1</parking>
+    <type>Sala comercial</type>
+    <image>/images/listings/mock/exemplo-5-sala.jpg</image>
+    <images>/images/listings/mock/exemplo-5-sala.jpg|/images/listings/mock/exemplo-1-apto.jpg|/images/listings/mock/exemplo-2-casa.jpg</images>
+    <description>Imóvel fictício usado apenas para testar o layout do site. Descrição, medidas e valores não correspondem a nenhum imóvel real.
+
+O texto real vem do cadastro no CRM.</description>
+    <features>Exemplo de característica|Outra característica</features>
+    <amenities>Exemplo de comodidade</amenities>
+    <featured>false</featured>
+  </listing>
+  <listing>
+    <id>EX-007</id>
+    <title>Apartamento de exemplo, 4 quartos</title>
+    <neighborhood>Sion</neighborhood>
+    <city>Belo Horizonte</city>
+    <state>MG</state>
+    <price>R$ 2.150.000</price>
+    <price_value>2150000</price_value>
+    <condominio_fee>R$ 2.350</condominio_fee>
+    <iptu_fee>R$ 960</iptu_fee>
+    <bedrooms>4</bedrooms>
+    <suites>2</suites>
+    <area>185</area>
+    <parking>3</parking>
+    <type>Apartamento</type>
+    <image>/images/listings/mock/exemplo-1-apto.jpg</image>
+    <images>/images/listings/mock/exemplo-1-apto.jpg|/images/listings/mock/exemplo-2-casa.jpg|/images/listings/mock/exemplo-3-cobertura.jpg</images>
+    <description>Imóvel fictício usado apenas para testar o layout do site. Descrição, medidas e valores não correspondem a nenhum imóvel real.
+
+O texto real vem do cadastro no CRM.</description>
+    <features>Exemplo de característica|Outra característica</features>
+    <amenities>Exemplo de comodidade</amenities>
+    <featured>false</featured>
+  </listing>
+  <listing>
+    <id>EX-008</id>
+    <title>Casa de exemplo em condomínio</title>
+    <neighborhood>Vila da Serra</neighborhood>
+    <city>Nova Lima</city>
+    <state>MG</state>
+    <price>R$ 1.680.000</price>
+    <price_value>1680000</price_value>
+    <condominio_fee>R$ 1.700</condominio_fee>
+    <iptu_fee>R$ 880</iptu_fee>
+    <bedrooms>3</bedrooms>
+    <suites>2</suites>
+    <area>240</area>
+    <parking>3</parking>
+    <type>Casa</type>
+    <image>/images/listings/mock/exemplo-2-casa.jpg</image>
+    <images>/images/listings/mock/exemplo-2-casa.jpg|/images/listings/mock/exemplo-1-apto.jpg|/images/listings/mock/exemplo-3-cobertura.jpg</images>
+    <description>Imóvel fictício usado apenas para testar o layout do site. Descrição, medidas e valores não correspondem a nenhum imóvel real.
+
+O texto real vem do cadastro no CRM.</description>
+    <features>Exemplo de característica|Outra característica</features>
+    <amenities>Exemplo de comodidade</amenities>
+    <featured>false</featured>
+  </listing>
+  <listing>
+    <id>EX-009</id>
+    <title>Apartamento de exemplo, 1 quarto</title>
+    <neighborhood>Savassi</neighborhood>
+    <city>Belo Horizonte</city>
+    <state>MG</state>
+    <price>R$ 470.000</price>
+    <price_value>470000</price_value>
+    <condominio_fee>R$ 690</condominio_fee>
+    <iptu_fee>R$ 190</iptu_fee>
+    <bedrooms>1</bedrooms>
+    <suites>0</suites>
+    <area>42</area>
+    <parking>1</parking>
+    <type>Apartamento</type>
+    <image>/images/listings/mock/exemplo-1-apto.jpg</image>
+    <images>/images/listings/mock/exemplo-1-apto.jpg|/images/listings/mock/exemplo-2-casa.jpg|/images/listings/mock/exemplo-3-cobertura.jpg</images>
+    <description>Imóvel fictício usado apenas para testar o layout do site. Descrição, medidas e valores não correspondem a nenhum imóvel real.
+
+O texto real vem do cadastro no CRM.</description>
+    <features>Exemplo de característica|Outra característica</features>
+    <amenities>Exemplo de comodidade</amenities>
+    <featured>false</featured>
+  </listing>
+  <listing>
+    <id>EX-010</id>
+    <title>Sobrado de exemplo, 3 quartos</title>
+    <neighborhood>Santo Antônio</neighborhood>
+    <city>Belo Horizonte</city>
+    <state>MG</state>
+    <price>R$ 1.390.000</price>
+    <price_value>1390000</price_value>
+    <condominio_fee></condominio_fee>
+    <iptu_fee>R$ 1.040</iptu_fee>
+    <bedrooms>3</bedrooms>
+    <suites>1</suites>
+    <area>210</area>
+    <parking>2</parking>
+    <type>Casa</type>
+    <image>/images/listings/mock/exemplo-6-sobrado.jpg</image>
+    <images>/images/listings/mock/exemplo-6-sobrado.jpg|/images/listings/mock/exemplo-1-apto.jpg|/images/listings/mock/exemplo-2-casa.jpg</images>
+    <description>Imóvel fictício usado apenas para testar o layout do site. Descrição, medidas e valores não correspondem a nenhum imóvel real.
+
+O texto real vem do cadastro no CRM.</description>
+    <features>Exemplo de característica|Outra característica</features>
+    <amenities>Exemplo de comodidade</amenities>
+    <featured>false</featured>
+  </listing>
+  <listing>
+    <id>EX-011</id>
+    <title>Apartamento de exemplo, 3 quartos</title>
+    <neighborhood>Lourdes</neighborhood>
+    <city>Belo Horizonte</city>
+    <state>MG</state>
+    <price>R$ 1.790.000</price>
+    <price_value>1790000</price_value>
+    <condominio_fee>R$ 2.050</condominio_fee>
+    <iptu_fee>R$ 780</iptu_fee>
+    <bedrooms>3</bedrooms>
+    <suites>2</suites>
+    <area>150</area>
+    <parking>2</parking>
+    <type>Apartamento</type>
+    <image>/images/listings/mock/exemplo-1-apto.jpg</image>
+    <images>/images/listings/mock/exemplo-1-apto.jpg|/images/listings/mock/exemplo-2-casa.jpg|/images/listings/mock/exemplo-3-cobertura.jpg</images>
+    <description>Imóvel fictício usado apenas para testar o layout do site. Descrição, medidas e valores não correspondem a nenhum imóvel real.
+
+O texto real vem do cadastro no CRM.</description>
+    <features>Exemplo de característica|Outra característica</features>
+    <amenities>Exemplo de comodidade</amenities>
+    <featured>false</featured>
+  </listing>
+  <listing>
+    <id>EX-012</id>
+    <title>Cobertura de exemplo duplex</title>
+    <neighborhood>Vila da Serra</neighborhood>
+    <city>Nova Lima</city>
+    <state>MG</state>
+    <price>R$ 2.980.000</price>
+    <price_value>2980000</price_value>
+    <condominio_fee>R$ 2.480</condominio_fee>
+    <iptu_fee>R$ 1.320</iptu_fee>
+    <bedrooms>3</bedrooms>
+    <suites>3</suites>
+    <area>260</area>
+    <parking>3</parking>
+    <type>Cobertura</type>
+    <image>/images/listings/mock/exemplo-3-cobertura.jpg</image>
+    <images>/images/listings/mock/exemplo-3-cobertura.jpg|/images/listings/mock/exemplo-1-apto.jpg|/images/listings/mock/exemplo-2-casa.jpg</images>
+    <description>Imóvel fictício usado apenas para testar o layout do site. Descrição, medidas e valores não correspondem a nenhum imóvel real.
+
+O texto real vem do cadastro no CRM.</description>
+    <features>Exemplo de característica|Outra característica</features>
+    <amenities>Exemplo de comodidade</amenities>
+    <featured>false</featured>
+  </listing>
+  <listing>
+    <id>EX-013</id>
+    <title>Terreno de exemplo plano</title>
+    <neighborhood>Vale do Sereno</neighborhood>
+    <city>Nova Lima</city>
+    <state>MG</state>
+    <price>R$ 1.150.000</price>
+    <price_value>1150000</price_value>
+    <condominio_fee></condominio_fee>
+    <iptu_fee>R$ 560</iptu_fee>
+    <bedrooms>0</bedrooms>
+    <suites>0</suites>
+    <area>1000</area>
+    <parking>0</parking>
+    <type>Terreno</type>
+    <image>/images/listings/mock/exemplo-4-terreno.jpg</image>
+    <images>/images/listings/mock/exemplo-4-terreno.jpg|/images/listings/mock/exemplo-1-apto.jpg|/images/listings/mock/exemplo-2-casa.jpg</images>
+    <description>Imóvel fictício usado apenas para testar o layout do site. Descrição, medidas e valores não correspondem a nenhum imóvel real.
+
+O texto real vem do cadastro no CRM.</description>
+    <features>Exemplo de característica|Outra característica</features>
+    <amenities>Exemplo de comodidade</amenities>
+    <featured>false</featured>
+  </listing>
+  <listing>
+    <id>EX-014</id>
+    <title>Apartamento de exemplo, 2 quartos</title>
+    <neighborhood>Funcionários</neighborhood>
+    <city>Belo Horizonte</city>
+    <state>MG</state>
+    <price>R$ 720.000</price>
+    <price_value>720000</price_value>
+    <condominio_fee>R$ 980</condominio_fee>
+    <iptu_fee>R$ 300</iptu_fee>
+    <bedrooms>2</bedrooms>
+    <suites>0</suites>
+    <area>70</area>
+    <parking>1</parking>
+    <type>Apartamento</type>
+    <image>/images/listings/mock/exemplo-1-apto.jpg</image>
+    <images>/images/listings/mock/exemplo-1-apto.jpg|/images/listings/mock/exemplo-2-casa.jpg|/images/listings/mock/exemplo-3-cobertura.jpg</images>
+    <description>Imóvel fictício usado apenas para testar o layout do site. Descrição, medidas e valores não correspondem a nenhum imóvel real.
+
+O texto real vem do cadastro no CRM.</description>
+    <features>Exemplo de característica|Outra característica</features>
+    <amenities>Exemplo de comodidade</amenities>
+    <featured>false</featured>
+  </listing>
+</listings>

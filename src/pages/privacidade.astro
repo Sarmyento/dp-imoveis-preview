@@ -1,0 +1,71 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/sections/PageHero.astro';
+import { site } from '../config/site';
+import { breadcrumbJsonLd } from '../lib/seo';
+
+const { name, role, creci } = site.responsible;
+
+const jsonLd = [
+  breadcrumbJsonLd(site, [
+    { name: 'Início', path: '/' },
+    { name: 'Política de privacidade', path: '/privacidade' },
+  ]),
+];
+---
+
+{/* RASCUNHO PARA O A20: este texto descreve o que o site faz hoje (sem formulario, sem cadastro,
+  sem cookies de publicidade ou analise). So publicar depois da revisao do A20 (termo, LGPD e cookies).
+  Se for ligada qualquer metrica (PUBLIC_GA4_ID, pixel), atualizar esta pagina e criar o aviso de cookies antes. */}
+<BaseLayout
+  title="Política de privacidade | DP Imóveis"
+  description="Como a DP Imóveis trata os dados pessoais de quem visita este site ou entra em contato pelo WhatsApp."
+  jsonLd={jsonLd}
+>
+  <PageHero title="Política de privacidade" />
+
+  <section class="section">
+    <div class="container prose">
+      <h2>O que este site coleta</h2>
+      <p>
+        O site não tem formulário nem cadastro e não pede dados pessoais. Ao tocar em um botão de WhatsApp, você é
+        levado ao aplicativo, e a conversa passa a seguir a política do próprio WhatsApp.
+      </p>
+
+      <h2>Cookies e métricas</h2>
+      <p>
+        Este site não usa cookies de publicidade nem de análise de audiência. Se isso mudar, esta página e o aviso de
+        cookies serão atualizados antes.
+      </p>
+
+      <h2>Quem responde pelo site</h2>
+      <p>
+        {name}, {role.toLowerCase()}, <span class="nw">{creci}</span>, responsável pelo atendimento da DP Imóveis.
+        Contato: WhatsApp {site.contact.phone}.
+      </p>
+
+      <h2>Seus direitos (LGPD)</h2>
+      <p>
+        Você pode pedir informações sobre os seus dados, a correção ou a exclusão, pelo mesmo WhatsApp.
+      </p>
+
+      <h2>Atualizações</h2>
+      <p>Esta política pode mudar. Atualizada em dezembro de 2026.</p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .prose {
+    max-width: 720px;
+  }
+
+  .prose h2 {
+    margin-top: var(--space-4);
+    font-size: 1.35rem;
+  }
+
+  .prose h2:first-child {
+    margin-top: 0;
+  }
+</style>

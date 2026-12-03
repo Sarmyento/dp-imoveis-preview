@@ -1,0 +1,419 @@
+---
+import type { GetStaticPaths } from 'astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { site } from '../../config/site';
+import { breadcrumbJsonLd, productJsonLd } from '../../lib/seo';
+import {
+  displayPrice,
+  formatLocation,
+  galleryImage,
+  getListings,
+  ogImageFor,
+  plural,
+  type Listing,
+} from '../../lib/listings';
+import { withBase } from '../../lib/url';
+
+export const getStaticPaths = (() =>
+  getListings().map((listing) => ({ params: { slug: listing.slug }, props: { listing } }))) satisfies GetStaticPaths;
+
+interface Props {
+  listing: Listing;
+}
+
+const { listing } = Astro.props;
+const location = formatLocation(listing);
+const price = displayPrice(listing);
+
+const waText = `Olá! Tenho interesse no imóvel "${listing.title}" (código ${listing.id}) e gostaria de agendar uma visita.`;
+const waUrl = `https://wa.me/${site.whatsapp.number}?text=${encodeURIComponent(waText)}`;
+
+const specs = [
+  { label: 'Tipo', value: listing.type },
+  listing.bedrooms > 0 && { label: 'Quartos', value: String(listing.bedrooms) },
+  listing.suites > 0 && { label: 'Suítes', value: String(listing.suites) },
+  listing.area > 0 && { label: 'Área', value: `${listing.area} m²` },
+  listing.parking > 0 && { label: 'Vagas', value: String(listing.parking) },
+  listing.condominioFee && { label: 'Condomínio', value: listing.condominioFee },
+  listing.iptuFee && { label: 'IPTU', value: listing.iptuFee },
+].filter(Boolean) as { label: string; value: string }[];
+
+const summary = [
+  listing.bedrooms > 0 ? plural(listing.bedrooms, 'quarto', 'quartos') : '',
+  listing.area > 0 ? `${listing.area} m²` : '',
+  listing.parking > 0 ? plural(listing.parking, 'vaga', 'vagas') : '',
+]
+  .filter(Boolean)
+  .join(', ');
+
+// Titulo unico por imovel (o codigo evita repeticao) e com no maximo ~65 caracteres.
+const titleTail = `, ${listing.neighborhood}, cód. ${listing.id} | ${site.name}`;
+const titleRoom = Math.max(20, 65 - titleTail.length);
+const titleHead =
+  listing.title.length > titleRoom
+    ? `${listing.title.slice(0, titleRoom).replace(/[\s,.;:]+\S*$/, '').trim()}…`
+    : listing.title;
+const title = `${titleHead}${titleTail}`;
+const description = `${listing.type} à venda em ${location}${summary ? `: ${summary}` : ''}. Código ${listing.id}. Veja fotos e detalhes e agende uma visita.`;
+const paragraphs = listing.description.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
+const photos = listing.images.map((src) => {
+  const g = galleryImage(src);
+  return {
+    detail: withBase(g.detail),
+    detailAvif: withBase(g.detailAvif),
+    thumb: withBase(g.thumb),
+    thumbSm: withBase(g.thumbSm),
+    thumbAvif: withBase(g.thumbAvif),
+    thumbAvifSm: withBase(g.thumbAvifSm),
+  };
+});
+
+const jsonLd = [
+  breadcrumbJsonLd(site, [
+    { name: 'Início', path: '/' },
+    { name: listing.title, path: `/imovel/${listing.slug}` },
+  ]),
+  productJsonLd(site, listing),
+];
+---
+
+<BaseLayout title={title} description={description} jsonLd={jsonLd} image={ogImageFor(listing.images[0])}>
+  <article class="ficha">
+    <div class="container">
+      <nav class="crumbs" aria-label="Você está em">
+        <ol>
+          <li><a href={withBase('/')}>Início</a></li>
+          <li><a href={withBase('/#imoveis')}>Imóveis</a></li>
+          <li aria-current="page">{listing.title}</li>
+        </ol>
+      </nav>
+
+      <header class="ficha__head">
+        <p class="ficha__location">{location}</p>
+        <h1>{listing.title}</h1>
+      </header>
+
+      <div class="ficha__layout">
+        <div class="ficha__gallery">
+          {
+            photos.length > 0 ? (
+              <div class="gallery" aria-label="Fotos do imóvel">
+                {photos.map((photo, index) => {
+                  const first = index === 0;
+                  const isOpt = photo.detail.includes('-detail.webp');
+                  return (
+                    <a
+                      class:list={['gallery__item', { 'gallery__item--main': first }]}
+                      href={photo.detail}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Abrir foto ${index + 1} de ${photos.length} em tamanho maior`}
+                    >
+                      {isOpt ? (
+                        <picture>
+                          {first && photo.detailAvif && <source type="image/avif" srcset={photo.detailAvif} />}
+                          {first ? (
+                            <source type="image/webp" srcset={photo.detail} />
+                          ) : (
+                            <>
+                              {photo.thumbAvif && (
+                                <source type="image/avif" srcset={`${photo.thumbAvifSm} 400w, ${photo.thumbAvif} 800w`} sizes="(min-width: 900px) 220px, 45vw" />
+                              )}
+                              <source type="image/webp" srcset={`${photo.thumbSm} 400w, ${photo.thumb} 800w`} sizes="(min-width: 900px) 220px, 45vw" />
+                            </>
+                          )}
+                          <img
+                            src={first ? photo.detail : photo.thumbSm}
+                            alt=""
+                            width={first ? 1400 : 400}
+                            height={first ? 1050 : 300}
+                            loading={first ? 'eager' : 'lazy'}
+                            fetchpriority={first ? 'high' : 'low'}
+                            decoding="async"
+                          />
+                        </picture>
+                      ) : (
+                        <img
+                          src={photo.detail}
+                          alt=""
+                          width={first ? 1400 : 400}
+                          height={first ? 1050 : 300}
+                          loading={first ? 'eager' : 'lazy'}
+                          fetchpriority={first ? 'high' : 'low'}
+                          decoding="async"
+                        />
+                      )}
+                    </a>
+                  );
+                })}
+              </div>
+            ) : (
+              <div class="gallery gallery--empty">Fotos em breve.</div>
+            )
+          }
+        </div>
+
+        <div class="ficha__text">
+          {
+            paragraphs.length > 0 && (
+              <section class="block" aria-labelledby="descricao">
+                <h2 id="descricao">Sobre o imóvel</h2>
+                {paragraphs.map((p) => <p>{p}</p>)}
+              </section>
+            )
+          }
+
+          {
+            listing.features.length > 0 && (
+              <section class="block" aria-labelledby="caracteristicas">
+                <h2 id="caracteristicas">Características</h2>
+                <ul class="tags">{listing.features.map((f) => <li>{f}</li>)}</ul>
+              </section>
+            )
+          }
+
+          {
+            listing.amenities.length > 0 && (
+              <section class="block" aria-labelledby="comodidades">
+                <h2 id="comodidades">Comodidades</h2>
+                <ul class="tags">{listing.amenities.map((f) => <li>{f}</li>)}</ul>
+              </section>
+            )
+          }
+        </div>
+
+        <aside class="ficha__side" aria-label="Valor e contato">
+          <p class="ficha__price">{price}</p>
+          <p class="ficha__code">Código {listing.id}</p>
+
+          <dl class="specs">
+            {
+              specs.map((s) => (
+                <div class="specs__row">
+                  <dt>{s.label}</dt>
+                  <dd>{s.value}</dd>
+                </div>
+              ))
+            }
+          </dl>
+
+          <a class="btn btn-primary ficha__cta" href={waUrl} target="_blank" rel="noopener noreferrer">
+            Agendar visita pelo WhatsApp
+          </a>
+          <a class="btn btn-secondary ficha__cta" href={withBase('/#imoveis')}>Ver outros imóveis</a>
+          <p class="ficha__note">Informações sujeitas a confirmação.</p>
+        </aside>
+      </div>
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .ficha {
+    padding: var(--space-3) 0 var(--space-8);
+  }
+
+  .crumbs ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px var(--space-1);
+    list-style: none;
+    margin: 0 0 var(--space-3);
+    padding: 0;
+    font-size: var(--text-small);
+    color: var(--color-neutral-500);
+  }
+
+  .crumbs li + li::before {
+    content: '/';
+    margin-right: var(--space-1);
+  }
+
+  .crumbs a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    min-width: 44px;
+    justify-content: center;
+    color: var(--color-neutral-700);
+  }
+
+  .ficha__head {
+    margin-bottom: var(--space-3);
+  }
+
+  .ficha__location {
+    margin: 0 0 var(--space-1);
+    color: var(--color-accent);
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  /* Celular: fotos, depois valor e botoes, depois o texto. Desktop: texto sob as fotos, valor ao lado. */
+  .ficha__layout {
+    display: grid;
+    gap: var(--space-4);
+    grid-template-areas: 'gallery' 'side' 'text';
+  }
+
+  .ficha__gallery {
+    grid-area: gallery;
+    min-width: 0;
+  }
+
+  .ficha__text {
+    grid-area: text;
+    min-width: 0;
+  }
+
+  .gallery {
+    display: grid;
+    gap: var(--space-1);
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .gallery--empty {
+    place-items: center;
+    min-height: 240px;
+    background: var(--color-neutral-100);
+    border-radius: var(--radius-lg);
+    color: var(--color-neutral-500);
+  }
+
+  .gallery__item {
+    display: block;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    background: var(--color-neutral-200);
+    aspect-ratio: 4 / 3;
+  }
+
+  .gallery__item--main {
+    grid-column: 1 / -1;
+    border-radius: var(--radius-lg);
+  }
+
+  .gallery__item img,
+  .gallery__item picture {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .gallery__item img {
+    object-fit: cover;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .gallery__item img {
+      transition: transform 0.5s ease;
+    }
+
+    .gallery__item:hover img,
+    .gallery__item:focus-visible img {
+      transform: scale(1.03);
+    }
+  }
+
+  .block {
+    margin-top: var(--space-4);
+  }
+
+  .block h2 {
+    font-size: 1.35rem;
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .tags li {
+    padding: 6px 14px;
+    border: 1px solid var(--color-neutral-200);
+    border-radius: 999px;
+    background: var(--color-neutral-100);
+    font-weight: 600;
+    font-size: 0.95rem;
+  }
+
+  .ficha__side {
+    grid-area: side;
+    align-self: start;
+    padding: var(--space-3);
+    background: var(--color-white);
+    border: 1px solid var(--color-neutral-200);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-soft);
+  }
+
+  .ficha__price {
+    margin: 0;
+    color: var(--color-primary);
+    font-size: 1.9rem;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  .ficha__code {
+    margin: 4px 0 var(--space-2);
+    color: var(--color-neutral-500);
+    font-size: var(--text-small);
+  }
+
+  .specs {
+    margin: 0 0 var(--space-3);
+  }
+
+  .specs__row {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-2);
+    padding: 10px 0;
+    border-top: 1px solid var(--color-neutral-200);
+  }
+
+  .specs dt {
+    color: var(--color-neutral-500);
+  }
+
+  .specs dd {
+    margin: 0;
+    font-weight: 600;
+    text-align: right;
+  }
+
+  .ficha__cta {
+    width: 100%;
+    margin-bottom: var(--space-1);
+  }
+
+  .ficha__note {
+    margin: var(--space-1) 0 0;
+    color: var(--color-neutral-500);
+    font-size: var(--text-small);
+  }
+
+  @media (min-width: 900px) {
+    .ficha__layout {
+      grid-template-columns: minmax(0, 1fr) 340px;
+      grid-template-areas: 'gallery side' 'text side';
+      grid-template-rows: auto 1fr;
+    }
+
+    .ficha__side {
+      position: sticky;
+      top: 96px;
+    }
+
+    .gallery {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+</style>

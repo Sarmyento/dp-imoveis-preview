@@ -1,0 +1,45 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Divider from '../components/sections/Divider.astro';
+import { messages, whatsappUrl } from '../config/content';
+import { withBase } from '../lib/url';
+---
+
+<BaseLayout title="Página não encontrada | DP Imóveis" description="Página não encontrada." noindex>
+  <section class="nf section">
+    <div class="container">
+      <h1>Página não encontrada</h1>
+      <Divider tone="light" />
+      <p>O endereço não existe ou mudou. Volte ao início para buscar imóveis ou fale com a DP Imóveis pelo WhatsApp.</p>
+      <div class="nf__actions">
+        <a class="btn btn-primary" href={withBase('/')}>Voltar ao início</a>
+        <a class="btn btn-secondary" href={whatsappUrl(messages.general)} target="_blank" rel="noopener noreferrer">
+          Falar no WhatsApp
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .nf {
+    min-height: 50vh;
+  }
+
+  .nf p {
+    margin-top: var(--space-3);
+    max-width: 52ch;
+    color: var(--color-neutral-500);
+  }
+
+  .nf__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-top: var(--space-3);
+  }
+
+  .nf h1 {
+    margin-bottom: var(--space-3);
+  }
+</style>

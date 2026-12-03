@@ -1,0 +1,44 @@
+---
+/**
+ * Filete com losango: elemento-assinatura do site, tirado do logo.
+ * tone="dark" para fundos escuros (Prata), "light" para fundos claros (Cinza Pedra).
+ */
+interface Props {
+  tone?: 'dark' | 'light';
+  align?: 'start' | 'center';
+}
+const { tone = 'dark', align = 'start' } = Astro.props;
+---
+
+<div class:list={['divider', `divider--${tone}`, `divider--${align}`]} aria-hidden="true">
+  <span class="divider__line"></span>
+  <span class="divider__gem"></span>
+  <span class="divider__line"></span>
+</div>
+
+<style>
+  .divider {
+    --line: var(--color-secondary);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: min(220px, 60%);
+  }
+  .divider--light {
+    --line: var(--color-neutral-500);
+  }
+  .divider--center {
+    margin-inline: auto;
+  }
+  .divider__line {
+    flex: 1;
+    height: 1px;
+    background: var(--line);
+  }
+  .divider__gem {
+    width: 8px;
+    height: 8px;
+    background: var(--line);
+    transform: rotate(45deg);
+  }
+</style>

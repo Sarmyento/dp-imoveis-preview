@@ -1,0 +1,85 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/sections/PageHero.astro';
+import { builders, builderText, messages, whatsappUrl } from '../config/content';
+import { site } from '../config/site';
+import { breadcrumbJsonLd } from '../lib/seo';
+
+const jsonLd = [
+  breadcrumbJsonLd(site, [
+    { name: 'Início', path: '/' },
+    { name: 'Construtoras parceiras', path: '/construtoras' },
+  ]),
+];
+---
+
+<BaseLayout
+  title="Construtoras parceiras | DP Imóveis"
+  description="Conheça as construtoras parceiras da DP Imóveis e fale pelo WhatsApp para saber quais opções combinam com o seu perfil."
+  jsonLd={jsonLd}
+>
+  <PageHero
+    title="Construtoras parceiras"
+    lead="A DP Imóveis trabalha em parceria com estas construtoras. Fale com a DP Imóveis para conhecer as opções de cada uma que combinam com o seu perfil."
+  />
+
+  <section class="section">
+    <div class="container">
+      <ul class="grid">
+        {
+          builders.map((name, i) => (
+            <li class="card reveal" style={`--d:${i % 3}`}>
+              <h2>{name}</h2>
+              <p>{builderText}</p>
+              <a
+                class="btn btn-secondary"
+                href={whatsappUrl(messages.builder(name))}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Perguntar sobre a {name}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--space-3);
+    grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+  }
+
+  .card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    padding: var(--space-4) var(--space-3);
+    background: var(--color-white);
+    border: 1px solid var(--color-neutral-200);
+    border-top: 4px solid var(--color-primary);
+    border-radius: var(--radius-lg);
+  }
+
+  .card h2 {
+    margin: 0;
+    font-size: 1.5rem;
+  }
+
+  .card p {
+    flex: 1;
+    margin: 0 0 var(--space-2);
+    color: var(--color-neutral-500);
+  }
+
+  .card .btn {
+    align-self: flex-start;
+  }
+</style>

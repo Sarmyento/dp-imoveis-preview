@@ -1,0 +1,427 @@
+---
+import ListingCard from './ListingCard.astro';
+import type { Listing } from '../../lib/listings';
+import { getFilterOptions } from '../../lib/listings-filters';
+import { site } from '../../config/site';
+
+interface Props {
+  listings: Listing[];
+  /** Quantos cards aparecem de inicio e a cada "Mostrar mais". */
+  pageSize?: number;
+  /** Home: o cartao de busca sobe sobre a borda do hero (que precisa de espaco extra embaixo). */
+  overlap?: boolean;
+}
+
+const { listings, pageSize = 12, overlap = false } = Astro.props;
+const options = getFilterOptions(listings);
+const waUrl = `https://wa.me/${site.whatsapp.number}?text=${encodeURIComponent(
+  'Olá! Não encontrei o imóvel que procuro no site da DP Imóveis. Podem me ajudar?',
+)}`;
+---
+
+<section class:list={['explorer', 'section', { 'explorer--overlap': overlap }]} id="imoveis" aria-labelledby="imoveis-titulo" data-explorer data-page-size={pageSize}>
+  <div class="container">
+    <div class="panel">
+    <header class="explorer__head">
+      <h2 id="imoveis-titulo">Imóveis</h2>
+      <p class="explorer__lead">Filtre por tipo, localização, valor, quartos e vagas.</p>
+    </header>
+
+    <form class="filters" role="search" aria-label="Filtrar imóveis" data-filters>
+      <label class="field">
+        <span>Tipo</span>
+        <select name="tipo">
+          <option value="">Todos</option>
+          {options.types.map((v) => <option value={v}>{v}</option>)}
+        </select>
+      </label>
+      <label class="field">
+        <span>Cidade</span>
+        <select name="cidade">
+          <option value="">Todas</option>
+          {options.cities.map((v) => <option value={v}>{v}</option>)}
+        </select>
+      </label>
+      <label class="field">
+        <span>Bairro</span>
+        <select name="bairro">
+          <option value="">Todos</option>
+          {options.neighborhoods.map((v) => <option value={v}>{v}</option>)}
+        </select>
+      </label>
+      <label class="field">
+        <span>Valor de</span>
+        <select name="de">
+          <option value="">Qualquer</option>
+          {options.priceFrom.map((v) => <option value={v.value}>{v.label}</option>)}
+        </select>
+      </label>
+      <label class="field">
+        <span>Valor até</span>
+        <select name="ate">
+          <option value="">Qualquer</option>
+          {options.priceTo.map((v) => <option value={v.value}>{v.label}</option>)}
+        </select>
+      </label>
+      <label class="field">
+        <span>Quartos</span>
+        <select name="quartos">
+          <option value="">Qualquer</option>
+          {options.bedrooms.map((v) => <option value={v}>{v}+</option>)}
+        </select>
+      </label>
+      <label class="field">
+        <span>Vagas</span>
+        <select name="vagas">
+          <option value="">Qualquer</option>
+          {options.parking.map((v) => <option value={v}>{v}+</option>)}
+        </select>
+      </label>
+      <div class="filters__actions">
+        <button class="btn btn-secondary" type="button" data-reset>Limpar filtros</button>
+      </div>
+    </form>
+    </div>
+
+    <div class="explorer__bar">
+      <p class="explorer__count" role="status" aria-live="polite" data-count>
+        {listings.length} {listings.length === 1 ? 'imóvel' : 'imóveis'}
+      </p>
+      <label class="field field--inline">
+        <span>Ordenar por</span>
+        <select name="ordem" data-sort>
+          <option value="">Ordem padrão</option>
+          <option value="menor">Menor valor</option>
+          <option value="maior">Maior valor</option>
+        </select>
+      </label>
+    </div>
+
+    <ul class="grid" data-grid>
+      {
+        listings.map((listing, index) => (
+          <li
+            class="grid__item"
+            data-item
+            data-pos={index}
+            data-tipo={listing.type}
+            data-cidade={listing.city}
+            data-bairro={listing.neighborhood}
+            data-preco={listing.priceValue}
+            data-quartos={listing.bedrooms}
+            data-vagas={listing.parking}
+            hidden={index >= pageSize}
+          >
+            <ListingCard listing={listing} priority={index < 3} />
+          </li>
+        ))
+      }
+    </ul>
+
+    <div class="explorer__more">
+      <button class="btn btn-primary" type="button" data-more hidden>Mostrar mais imóveis</button>
+    </div>
+
+    <div class="explorer__empty" data-empty hidden>
+      <p>Nenhum imóvel com esses filtros.</p>
+      <p>
+        Tente ampliar a busca ou
+        <a href={waUrl} target="_blank" rel="noopener noreferrer">fale com a DP Imóveis pelo WhatsApp</a>.
+      </p>
+    </div>
+
+    {
+      listings.length === 0 && (
+        <p class="explorer__none">
+          Os imóveis estão sendo atualizados.
+          <a href={waUrl} target="_blank" rel="noopener noreferrer">Fale com a DP Imóveis pelo WhatsApp</a>.
+        </p>
+      )
+    }
+
+    <noscript>
+      <style>
+        [data-item][hidden] {
+          display: block !important;
+        }
+      </style>
+    </noscript>
+  </div>
+</section>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-explorer]');
+  if (root) {
+    const PAGE = Number(root.dataset.pageSize) || 12;
+    const form = root.querySelector<HTMLFormElement>('[data-filters]')!;
+    const sortEl = root.querySelector<HTMLSelectElement>('[data-sort]')!;
+    const items = [...root.querySelectorAll<HTMLElement>('[data-item]')];
+    const countEl = root.querySelector<HTMLElement>('[data-count]')!;
+    const emptyEl = root.querySelector<HTMLElement>('[data-empty]')!;
+    const moreBtn = root.querySelector<HTMLButtonElement>('[data-more]')!;
+    const resetBtn = root.querySelector<HTMLButtonElement>('[data-reset]')!;
+
+    const FIELDS = ['tipo', 'cidade', 'bairro', 'de', 'ate', 'quartos', 'vagas'] as const;
+    const fieldEl = (name: string) => form.elements.namedItem(name) as HTMLSelectElement;
+    let limit = PAGE;
+
+    // 1) estado inicial vindo da URL (busca compartilhavel)
+    const params = new URLSearchParams(location.search);
+    for (const name of FIELDS) {
+      const value = params.get(name);
+      const el = fieldEl(name);
+      if (value && [...el.options].some((o) => o.value === value)) el.value = value;
+    }
+    const ordem = params.get('ordem');
+    if (ordem && [...sortEl.options].some((o) => o.value === ordem)) sortEl.value = ordem;
+
+    const num = (v: string | undefined) => Number(v ?? 0) || 0;
+
+    function render(opts: { focusNew?: boolean } = {}) {
+      const f = Object.fromEntries(FIELDS.map((n) => [n, fieldEl(n).value])) as Record<string, string>;
+      const de = num(f.de);
+      const ate = num(f.ate);
+      const q = num(f.quartos);
+      const v = num(f.vagas);
+
+      let matched = items.filter((it) => {
+        const d = it.dataset;
+        return (
+          (!f.tipo || d.tipo === f.tipo) &&
+          (!f.cidade || d.cidade === f.cidade) &&
+          (!f.bairro || d.bairro === f.bairro) &&
+          (!de || num(d.preco) >= de) &&
+          (!ate || (num(d.preco) > 0 && num(d.preco) <= ate)) &&
+          (!q || num(d.quartos) >= q) &&
+          (!v || num(d.vagas) >= v)
+        );
+      });
+
+      const sort = sortEl.value;
+      if (sort === 'menor') matched = [...matched].sort((a, b) => num(a.dataset.preco) - num(b.dataset.preco));
+      if (sort === 'maior') matched = [...matched].sort((a, b) => num(b.dataset.preco) - num(a.dataset.preco));
+
+      // ordem visual por CSS (sem mover nos do DOM)
+      matched.forEach((it, i) => (it.style.order = String(i)));
+      const shown = new Set(matched.slice(0, limit));
+      const previouslyShown = new Set(items.filter((it) => !it.hidden));
+      let firstNew: HTMLElement | undefined;
+      for (const it of items) {
+        const visible = shown.has(it);
+        it.hidden = !visible;
+        if (visible && !previouslyShown.has(it)) {
+          firstNew ??= it;
+          if (opts.focusNew) {
+            // fade so nos imoveis revelados pelo "Mostrar mais" (nunca nos filtros: INP)
+            it.classList.add('is-new');
+            // sai depois da animacao (ou ja, com movimento reduzido, onde nao ha animationend)
+            setTimeout(() => it.classList.remove('is-new'), 700);
+          }
+        }
+      }
+
+      countEl.textContent = `${matched.length} ${matched.length === 1 ? 'imóvel' : 'imóveis'}`;
+      emptyEl.hidden = matched.length > 0;
+      moreBtn.hidden = matched.length <= limit;
+
+      // URL compartilhavel, sem empilhar historico
+      const next = new URLSearchParams();
+      for (const n of FIELDS) if (f[n]) next.set(n, f[n]);
+      if (sort) next.set('ordem', sort);
+      const qs = next.toString();
+      history.replaceState(null, '', location.pathname + (qs ? `?${qs}` : '') + location.hash);
+
+      if (opts.focusNew && firstNew) firstNew.querySelector<HTMLElement>('a')?.focus();
+    }
+
+    form.addEventListener('submit', (e) => e.preventDefault());
+    form.addEventListener('change', () => {
+      limit = PAGE;
+      render();
+    });
+    sortEl.addEventListener('change', () => {
+      limit = PAGE;
+      render();
+    });
+    moreBtn.addEventListener('click', () => {
+      limit += PAGE;
+      render({ focusNew: true });
+    });
+    resetBtn.addEventListener('click', () => {
+      form.reset();
+      sortEl.value = '';
+      limit = PAGE;
+      render();
+    });
+
+    render();
+  }
+</script>
+
+<style>
+  .explorer {
+    background: var(--color-neutral-100);
+  }
+
+  .explorer__head {
+    margin-bottom: var(--space-3);
+  }
+
+  .explorer__lead {
+    color: var(--color-neutral-500);
+    margin: 0;
+  }
+
+  /* Cartao de busca: titulo e filtros juntos. Na home sobe sobre a borda do hero. */
+  .panel {
+    padding: var(--space-3);
+    background: var(--color-white);
+    border: 1px solid var(--color-neutral-200);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-soft);
+  }
+
+  .explorer--overlap {
+    position: relative;
+    z-index: 2;
+    margin-top: -88px;
+    padding-top: 0;
+    background: linear-gradient(to bottom, transparent 0, transparent 88px, var(--color-neutral-100) 88px);
+  }
+
+  .filters {
+    display: grid;
+    gap: var(--space-2);
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    align-items: end;
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+  }
+
+  .field > span {
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-neutral-700);
+  }
+
+  select {
+    width: 100%;
+    min-height: 48px;
+    padding: 0 var(--space-2);
+    font: inherit;
+    color: var(--color-neutral-900);
+    background: var(--color-white);
+    border: 1px solid var(--color-neutral-500);
+    border-radius: var(--radius-md);
+  }
+
+  .filters__actions {
+    display: flex;
+  }
+
+  /* Celular: filtros em 2 colunas, para a lista aparecer sem rolar uma tela inteira */
+  @media (max-width: 560px) {
+    .panel {
+      padding: var(--space-2);
+    }
+
+    .explorer--overlap {
+      margin-top: -64px;
+      background: linear-gradient(to bottom, transparent 0, transparent 64px, var(--color-neutral-100) 64px);
+    }
+
+    .filters {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-1) var(--space-1);
+    }
+
+    .field > span {
+      font-size: 0.75rem;
+      letter-spacing: 0.06em;
+    }
+
+    select {
+      padding: 0 var(--space-1);
+    }
+
+    .filters__actions {
+      grid-column: 1 / -1;
+    }
+  }
+
+  .filters__actions .btn {
+    width: 100%;
+  }
+
+  .explorer__bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+    margin: var(--space-3) 0 var(--space-2);
+  }
+
+  .explorer__count {
+    margin: 0;
+    font-weight: 700;
+    color: var(--color-primary);
+  }
+
+  .field--inline {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .field--inline select {
+    width: auto;
+    min-width: 170px;
+  }
+
+  .grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--space-3);
+    grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+  }
+
+  .grid__item {
+    /* cards fora da tela nao custam renderizacao (home com todos os imoveis) */
+    content-visibility: auto;
+    contain-intrinsic-size: auto 420px;
+  }
+
+  .grid__item[hidden] {
+    display: none;
+  }
+
+  .explorer__more {
+    display: flex;
+    justify-content: center;
+    margin-top: var(--space-4);
+  }
+
+  .explorer__empty,
+  .explorer__none {
+    margin-top: var(--space-3);
+    padding: var(--space-4);
+    text-align: center;
+    background: var(--color-white);
+    border: 1px dashed var(--color-neutral-500);
+    border-radius: var(--radius-lg);
+  }
+
+  .explorer__empty p:last-child {
+    margin-bottom: 0;
+  }
+</style>

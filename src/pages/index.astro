@@ -1,0 +1,29 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/sections/Hero.astro';
+import ListingsExplorer from '../components/listings/ListingsExplorer.astro';
+import Metodo from '../components/sections/Metodo.astro';
+import ConstrutorasFaixa from '../components/sections/ConstrutorasFaixa.astro';
+import Depoimentos from '../components/sections/Depoimentos.astro';
+import CtaBand from '../components/sections/CtaBand.astro';
+import { site } from '../config/site';
+import { getListings } from '../lib/listings';
+import { itemListJsonLd } from '../lib/seo';
+
+const listings = getListings();
+---
+
+{/* Home (plano v3): hero, busca e lista de TODOS os imoveis (sem bloco de destaque), metodo,
+  construtoras, depoimentos (so com texto autorizado) e chamada final. Nao existe pagina /imoveis. */}
+<BaseLayout
+  title={`${site.name} | Imóveis em ${site.region}`}
+  description="Compra e venda de imóveis em Belo Horizonte (Centro-Sul) e Nova Lima. Busque por tipo, bairro, valor, quartos e vagas e fale com a DP Imóveis."
+  jsonLd={itemListJsonLd(site, listings)}
+>
+  <Hero />
+  <ListingsExplorer listings={listings} overlap />
+  <Metodo />
+  <ConstrutorasFaixa />
+  <Depoimentos />
+  <CtaBand />
+</BaseLayout>

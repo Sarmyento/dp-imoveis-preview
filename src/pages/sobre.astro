@@ -1,0 +1,167 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/sections/PageHero.astro';
+import CtaBand from '../components/sections/CtaBand.astro';
+import { site } from '../config/site';
+import { breadcrumbJsonLd } from '../lib/seo';
+import { about, messages, whatsappUrl } from '../config/content';
+
+const { name, role, creci } = site.responsible;
+
+const jsonLd = [
+  breadcrumbJsonLd(site, [
+    { name: 'Início', path: '/' },
+    { name: 'Sobre', path: '/sobre' },
+  ]),
+];
+---
+
+<BaseLayout
+  title="Sobre a DP Imóveis | Daniel Peluso, corretor de imóveis"
+  description="Conheça a DP Imóveis: consultoria imobiliária em BH Centro-Sul e Nova Lima, com Daniel Peluso, corretor de imóveis há 13 anos, CRECI 36.363-MG."
+  jsonLd={jsonLd}
+>
+  <PageHero title={about.title} lead={about.lead} />
+
+  <section class="section">
+    <div class="container two">
+      <div class="who reveal">
+        <h2>{about.whoTitle}</h2>
+        {about.who.map((p) => <p>{p}</p>)}
+        {/* Foto do Daniel (A25) entra aqui so depois do termo de uso de imagem (A20). */}
+      </div>
+
+      <aside class="channels reveal" aria-labelledby="canais-titulo">
+        <h2 id="canais-titulo">{about.channelsTitle}</h2>
+        <ul>
+          <li>
+            <a href={whatsappUrl(messages.about)} target="_blank" rel="noopener noreferrer">
+              WhatsApp {site.contact.phone}
+            </a>
+          </li>
+          {
+            site.social.instagram && (
+              <li>
+                <a href={site.social.instagram} target="_blank" rel="noopener noreferrer">
+                  Instagram @danielpeluso.imoveis
+                </a>
+              </li>
+            )
+          }
+          <li class="muted">{site.region}</li>
+        </ul>
+        <p class="creci">{name} · {role} · <span class="nw">{creci}</span></p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section values" aria-labelledby="valores-titulo">
+    <div class="container">
+      <h2 id="valores-titulo" class="reveal">{about.valuesTitle}</h2>
+      <ul class="cards">
+        {
+          about.values.map((v, i) => (
+            <li class="card reveal" style={`--d:${i}`}>
+              <h3>{v.title}</h3>
+              <p>{v.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <CtaBand
+    title="Vamos conversar?"
+    text="Fale com a DP Imóveis pelo WhatsApp."
+    primaryLabel="Conversar pelo WhatsApp"
+    primaryHref={whatsappUrl(messages.about)}
+    secondaryLabel=""
+  />
+</BaseLayout>
+
+<style>
+  .two {
+    display: grid;
+    gap: var(--space-6);
+    align-items: start;
+  }
+
+  .who p {
+    max-width: 60ch;
+  }
+
+  .channels {
+    padding: var(--space-3);
+    background: var(--color-neutral-100);
+    border: 1px solid var(--color-neutral-200);
+    border-radius: var(--radius-lg);
+  }
+
+  .channels h2 {
+    font-size: 1.25rem;
+  }
+
+  .channels ul {
+    list-style: none;
+    margin: 0 0 var(--space-2);
+    padding: 0;
+  }
+
+  .channels a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-weight: 600;
+  }
+
+  .muted {
+    padding: 8px 0;
+    color: var(--color-neutral-500);
+  }
+
+  .creci {
+    margin: 0;
+    padding-top: var(--space-2);
+    border-top: 1px solid var(--color-neutral-200);
+    font-weight: 600;
+    color: var(--color-neutral-700);
+  }
+
+  .values {
+    background: var(--color-neutral-100);
+  }
+
+  .cards {
+    list-style: none;
+    margin: var(--space-3) 0 0;
+    padding: 0;
+    display: grid;
+    gap: var(--space-3);
+    grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+  }
+
+  .card {
+    padding: var(--space-3);
+    background: var(--color-white);
+    border: 1px solid var(--color-neutral-200);
+    border-radius: var(--radius-lg);
+  }
+
+  .card h3 {
+    font-size: 1rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .card p {
+    margin: 0;
+    color: var(--color-neutral-500);
+  }
+
+  @media (min-width: 860px) {
+    .two {
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    }
+  }
+</style>

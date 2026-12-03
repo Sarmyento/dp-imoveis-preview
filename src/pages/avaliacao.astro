@@ -1,0 +1,140 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/sections/PageHero.astro';
+import CtaBand from '../components/sections/CtaBand.astro';
+import { evaluation, messages, whatsappUrl } from '../config/content';
+import { site } from '../config/site';
+import { breadcrumbJsonLd, serviceJsonLd } from '../lib/seo';
+
+const description =
+  'Entenda como a DP Imóveis avalia o seu imóvel: conversa, visita, leitura do mercado e estratégia de venda. Peça pelo WhatsApp.';
+const jsonLd = [
+  breadcrumbJsonLd(site, [
+    { name: 'Início', path: '/' },
+    { name: 'Avaliação', path: '/avaliacao' },
+  ]),
+  serviceJsonLd(site, { name: 'Avaliação de imóvel', description, path: '/avaliacao' }),
+];
+---
+
+<BaseLayout
+  title="Avaliação de imóvel em BH e Nova Lima | DP Imóveis"
+  description={description}
+  jsonLd={jsonLd}
+>
+  <PageHero title={evaluation.title} lead={evaluation.lead} />
+
+  <section class="section">
+    <div class="container narrow">
+      <h2>Como funciona</h2>
+      <ol class="steps">
+        {
+          evaluation.steps.map((step, i) => (
+            <li class="step reveal">
+              <span class="step__num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+              <div>
+                <h3>{step.title}</h3>
+                <p>{step.text}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+
+      <h2 class="quick__title">{evaluation.quickTitle}</h2>
+      <ul class="chips">
+        {evaluation.quick.map((item) => <li>{item}</li>)}
+      </ul>
+
+      <p class="note">{evaluation.note}</p>
+    </div>
+  </section>
+
+  <CtaBand
+    title="Peça a avaliação do seu imóvel"
+    text="Atendimento em Belo Horizonte (Centro-Sul) e Nova Lima."
+    primaryLabel="Pedir avaliação pelo WhatsApp"
+    primaryHref={whatsappUrl(messages.evaluation)}
+    secondaryLabel=""
+  />
+</BaseLayout>
+
+<style>
+  .narrow {
+    max-width: 760px;
+  }
+
+  .steps {
+    list-style: none;
+    margin: var(--space-3) 0 var(--space-6);
+    padding: 0;
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .step {
+    display: grid;
+    grid-template-columns: 64px 1fr;
+    gap: var(--space-2);
+    padding-top: var(--space-3);
+    border-top: 1px solid var(--color-secondary);
+  }
+
+  .step__num {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 2rem;
+    letter-spacing: 0.06em;
+    color: var(--color-accent);
+    line-height: 1.2;
+  }
+
+  .step h3 {
+    font-family: var(--font-body);
+    font-weight: 700;
+    letter-spacing: 0;
+    font-size: 1.15rem;
+    color: var(--color-neutral-900);
+  }
+
+  .step p {
+    margin: 0;
+    color: var(--color-neutral-500);
+  }
+
+  .quick__title {
+    font-size: 1.35rem;
+  }
+
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1);
+    list-style: none;
+    margin: var(--space-2) 0 var(--space-4);
+    padding: 0;
+  }
+
+  .chips li {
+    padding: 6px 14px;
+    border: 1px solid var(--color-neutral-200);
+    border-radius: 999px;
+    background: var(--color-neutral-100);
+    font-weight: 600;
+    font-size: 0.95rem;
+  }
+
+  .note {
+    padding: var(--space-2) var(--space-3);
+    border-left: 4px solid var(--color-accent);
+    background: var(--color-neutral-100);
+    border-radius: 0 var(--radius-md) var(--radius-md) 0;
+    color: var(--color-neutral-700);
+  }
+
+  @media (max-width: 560px) {
+    .step {
+      grid-template-columns: 48px 1fr;
+    }
+  }
+</style>

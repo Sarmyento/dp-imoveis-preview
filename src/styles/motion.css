@@ -1,0 +1,74 @@
+/*
+ * Movimento moderado e silencioso (direcao-estetica.md, secao 7).
+ * Regras: so CSS (zero biblioteca), so opacity e transform (nao mexem no layout, sem CLS),
+ * uma vez por bloco, nada no hero (candidato a LCP) nem nos filtros (INP).
+ * Sem parallax, carrossel automatico ou video. Tudo desligado com prefers-reduced-motion.
+ */
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Reveal ao rolar (RevealInit adiciona .is-visible uma unica vez).
+   --d escalona itens de uma mesma grade: 0, 1, 2... (90 ms cada, no maximo 5). */
+.reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 0.6s ease,
+    transform 0.6s ease;
+  transition-delay: calc(min(var(--d, 0), 5) * 90ms);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Imoveis que entram com "Mostrar mais" */
+.grid__item.is-new {
+  animation: fade-up 0.45s ease both;
+}
+
+/* Botao flutuante de WhatsApp: entra depois do primeiro carregamento, sem pulsar */
+.wa-float {
+  animation: fade-in 0.5s ease 1.2s both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .grid__item.is-new,
+  .wa-float {
+    animation: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+}
