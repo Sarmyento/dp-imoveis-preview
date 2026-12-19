@@ -5,6 +5,7 @@ import CtaBand from '../components/sections/CtaBand.astro';
 import { site } from '../config/site';
 import { breadcrumbJsonLd } from '../lib/seo';
 import { about, messages, whatsappUrl } from '../config/content';
+import { withBase } from '../lib/url';
 
 const { name, role, creci } = site.responsible;
 
@@ -28,7 +29,30 @@ const jsonLd = [
       <div class="who reveal">
         <h2>{about.whoTitle}</h2>
         {about.who.map((p) => <p>{p}</p>)}
-        {/* Foto do Daniel (A25) entra aqui so depois do termo de uso de imagem (A20). */}
+        {/* Foto do Daniel: aceite verbal registrado em 2026-12-14. Termo A20 assinado e pre-requisito para producao. */}
+        <figure class="portrait">
+          <picture>
+            <source
+              type="image/avif"
+              srcset={`${withBase('/images/about/daniel-peluso-480.avif')} 480w, ${withBase('/images/about/daniel-peluso-860.avif')} 860w`}
+              sizes="(min-width: 860px) 380px, 80vw"
+            />
+            <source
+              type="image/webp"
+              srcset={`${withBase('/images/about/daniel-peluso-480.webp')} 480w, ${withBase('/images/about/daniel-peluso-860.webp')} 860w`}
+              sizes="(min-width: 860px) 380px, 80vw"
+            />
+            <img
+              src={withBase('/images/about/daniel-peluso-860.webp')}
+              width="860"
+              height="1075"
+              alt="Daniel Peluso, corretor de imóveis, sorrindo, de blazer escuro e braços cruzados"
+              loading="lazy"
+              decoding="async"
+            />
+          </picture>
+          <figcaption>{name} · {role}</figcaption>
+        </figure>
       </div>
 
       <aside class="channels reveal" aria-labelledby="canais-titulo">
@@ -89,6 +113,28 @@ const jsonLd = [
 
   .who p {
     max-width: 60ch;
+  }
+
+  .portrait {
+    margin: var(--space-4) 0 0;
+    max-width: 380px;
+  }
+
+  .portrait img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border-radius: var(--radius-lg);
+    background: var(--color-neutral-100);
+  }
+
+  .portrait figcaption {
+    padding-top: var(--space-1);
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--color-neutral-700);
   }
 
   .channels {
