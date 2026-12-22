@@ -2,10 +2,60 @@
 import Divider from './Divider.astro';
 import { site } from '../../config/site';
 import { messages, whatsappUrl } from '../../config/content';
+import { withBase } from '../../lib/url';
+
+/*
+ * Hero com imagens em rotacao (fotos de banco, Adobe Stock, licenciadas em 2026-12-21).
+ * Sao imagens ilustrativas, NAO sao imoveis da DP Imoveis: por isso o alt e decorativo
+ * (texto vazio) e nenhuma legenda as apresenta como imoveis do corretor.
+ * Desempenho: so a 1a imagem carrega com a pagina (e o candidato a LCP, com prioridade).
+ * As demais so sao baixadas depois do evento load, e so quando ha movimento permitido e sem Save-Data.
+ */
+const slides = [
+  { name: 'casa-piscina', pos: '50% 60%' },
+  { name: 'casa-moderna', pos: '50% 50%' },
+  { name: 'sala', pos: '50% 50%' },
+];
+const widths = [640, 1280, 1920];
+const srcset = (name: string, ext: string) =>
+  widths.map((w) => `${withBase(`/images/hero/hero-${name}-${w}.${ext}`)} ${w}w`).join(', ');
+const first = slides[0];
 ---
 
-{/* Hero compacto, alinhado a esquerda, sem foto (A20 pendente). Sem animacao: e o candidato a LCP. */}
-<section class="hero" aria-labelledby="hero-titulo">
+<section class="hero" aria-labelledby="hero-titulo" data-hero>
+  <div class="hero__media" aria-hidden="true">
+    <picture>
+      <source type="image/avif" srcset={srcset(first.name, 'avif')} sizes="100vw" />
+      <img
+        class="hero__img is-active"
+        src={withBase(`/images/hero/hero-${first.name}-1280.webp`)}
+        srcset={srcset(first.name, 'webp')}
+        sizes="100vw"
+        width="1920"
+        height="1080"
+        alt=""
+        fetchpriority="high"
+        decoding="async"
+        style={`object-position:${first.pos}`}
+      />
+    </picture>
+    {
+      slides.slice(1).map((s) => (
+        <img
+          class="hero__img"
+          data-srcset={srcset(s.name, 'webp')}
+          sizes="100vw"
+          width="1920"
+          height="1080"
+          alt=""
+          decoding="async"
+          style={`object-position:${s.pos}`}
+        />
+      ))
+    }
+    <div class="hero__shade"></div>
+  </div>
+
   <div class="container hero__inner">
     <h1 id="hero-titulo">{site.tagline}</h1>
     <Divider tone="dark" />
@@ -20,12 +70,88 @@ import { messages, whatsappUrl } from '../../config/content';
   </div>
 </section>
 
+<script>
+  // Rotacao das imagens: so depois do load, sem movimento reduzido e sem Save-Data.
+  const hero = document.querySelector<HTMLElement>('[data-hero]');
+  if (hero) {
+    const imgs = Array.from(hero.querySelectorAll<HTMLImageElement>('.hero__img'));
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const conn = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+    if (imgs.length > 1 && !reduce && !conn?.saveData) {
+      let current = 0;
+      let timer: number | undefined;
+      const next = () => {
+        const n = (current + 1) % imgs.length;
+        imgs[n].classList.add('is-active');
+        imgs[current].classList.remove('is-active');
+        current = n;
+      };
+      const start = () => {
+        if (!timer) timer = window.setInterval(next, 6500);
+      };
+      const stop = () => {
+        if (timer) window.clearInterval(timer);
+        timer = undefined;
+      };
+      const boot = () => {
+        let pending = imgs.length - 1;
+        imgs.slice(1).forEach((img) => {
+          img.addEventListener('load', () => {
+            if (--pending === 0) start();
+          }, { once: true });
+          img.addEventListener('error', () => {
+            if (--pending === 0 && imgs.length > 1) start();
+          }, { once: true });
+          img.srcset = img.dataset.srcset ?? '';
+        });
+      };
+      if (document.readyState === 'complete') boot();
+      else window.addEventListener('load', () => window.setTimeout(boot, 800), { once: true });
+      document.addEventListener('visibilitychange', () => (document.hidden ? stop() : timer === undefined && pending() && start()));
+      const pending = () => imgs.slice(1).every((i) => i.complete && i.srcset);
+    }
+  }
+</script>
+
 <style>
   .hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
     background: var(--color-primary);
     color: var(--color-white);
     /* espaco extra embaixo: o cartao de busca sobe sobre a borda do hero */
-    padding: var(--space-6) 0 calc(var(--space-8) + 88px);
+    padding: var(--space-8) 0 calc(var(--space-8) + 88px);
+    min-height: min(78vh, 640px);
+  }
+
+  .hero__media {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+  }
+
+  .hero__img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 1.4s ease;
+  }
+
+  .hero__img.is-active {
+    opacity: 1;
+  }
+
+  /* degrade azul-noite: garante contraste do texto (esquerda) sobre qualquer foto */
+  .hero__shade {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(90deg, rgb(16 41 74 / 0.92) 0%, rgb(16 41 74 / 0.72) 45%, rgb(16 41 74 / 0.35) 100%),
+      linear-gradient(0deg, rgb(16 41 74 / 0.55) 0%, rgb(16 41 74 / 0) 40%);
   }
 
   .hero__inner {
@@ -63,9 +189,19 @@ import { messages, whatsappUrl } from '../../config/content';
     letter-spacing: 0.08em;
   }
 
+  @media (prefers-reduced-motion: reduce) {
+    .hero__img {
+      transition: none;
+    }
+  }
+
   @media (max-width: 560px) {
     .hero {
-      padding: var(--space-4) 0 calc(var(--space-6) + 64px);
+      padding: var(--space-6) 0 calc(var(--space-6) + 64px);
+      min-height: 0;
+    }
+    .hero__shade {
+      background: linear-gradient(0deg, rgb(16 41 74 / 0.9) 0%, rgb(16 41 74 / 0.7) 100%);
     }
     .hero__actions {
       width: 100%;
