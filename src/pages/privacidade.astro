@@ -14,9 +14,10 @@ const jsonLd = [
 ];
 ---
 
-{/* RASCUNHO PARA O A20: este texto descreve o que o site faz hoje (sem formulario, sem cadastro,
-  sem cookies de publicidade ou analise). So publicar depois da revisao do A20 (termo, LGPD e cookies).
-  Se for ligada qualquer metrica (PUBLIC_GA4_ID, pixel), atualizar esta pagina e criar o aviso de cookies antes. */}
+{/* Texto revisado em 2026-12-18. Descreve o que o site faz hoje: sem formulario, sem cadastro, sem terceiros ao abrir
+  a pagina (fontes proprias), sem cookies de publicidade ou analise. Se for ligada qualquer metrica
+  (PUBLIC_GA4_ID, pixel), atualizar esta pagina e criar o aviso de cookies ANTES de publicar. Pontos que dependem
+  de confirmacao do Daniel: compartilhamento com parceiros e prazo de guarda (ver compliance/dispensa-a20.md). */}
 <BaseLayout
   title="Política de privacidade | DP Imóveis"
   description="Como a DP Imóveis trata os dados pessoais de quem visita este site ou entra em contato pelo WhatsApp."
@@ -26,28 +27,52 @@ const jsonLd = [
 
   <section class="section">
     <div class="container prose">
+      <h2>Quem responde pelos seus dados</h2>
+      <p>
+        Quem responde pelo tratamento dos dados pessoais é {name}, {role.toLowerCase()}, <span class="nw">{creci}</span>,
+        que atende pela DP Imóveis. Para qualquer assunto desta página, o contato é o WhatsApp {site.contact.phone}.
+      </p>
+
       <h2>O que este site coleta</h2>
       <p>
-        O site não tem formulário nem cadastro e não pede dados pessoais. Ao tocar em um botão de WhatsApp, você é
-        levado ao aplicativo, e a conversa passa a seguir a política do próprio WhatsApp.
+        O site não tem formulário nem cadastro e não pede dados pessoais. O serviço de hospedagem (Cloudflare) pode
+        registrar dados técnicos de acesso, como endereço IP, navegador e data e hora, para manter o site seguro e
+        funcionando.
+      </p>
+
+      <h2>Contato pelo WhatsApp</h2>
+      <p>
+        Ao tocar em um botão de WhatsApp, você sai do site e abre o aplicativo com uma mensagem pronta. A partir daí, a
+        conversa segue a política do próprio WhatsApp. Se você escrever, a DP Imóveis recebe o seu número, o nome do seu
+        perfil e o que você enviar. Esses dados são usados para responder ao seu contato e conduzir o atendimento sobre
+        imóveis, avaliação, compra ou venda.
+      </p>
+
+      <h2>Compartilhamento e guarda</h2>
+      <p>
+        Os dados do atendimento podem ser compartilhados com proprietários, construtoras ou parceiros apenas quando for
+        necessário para a negociação que você pediu. Ficam guardados pelo tempo necessário para o atendimento e para
+        cumprir obrigações legais.
       </p>
 
       <h2>Cookies e métricas</h2>
       <p>
-        Este site não usa cookies de publicidade nem de análise de audiência. Se isso mudar, esta página e o aviso de
-        cookies serão atualizados antes.
-      </p>
-
-      <h2>Quem responde pelo site</h2>
-      <p>
-        {name}, {role.toLowerCase()}, <span class="nw">{creci}</span>, responsável pelo atendimento da DP Imóveis.
-        Contato: WhatsApp {site.contact.phone}.
+        Este site não usa cookies de publicidade nem de análise de audiência e não carrega serviços de terceiros ao abrir
+        uma página. Os links para WhatsApp e Instagram levam a serviços externos, com políticas próprias. Se o site
+        passar a usar métricas, esta página e o aviso de cookies serão atualizados antes.
       </p>
 
       <h2>Seus direitos (LGPD)</h2>
-      <p>
-        Você pode pedir informações sobre os seus dados, a correção ou a exclusão, pelo mesmo WhatsApp.
-      </p>
+      <p>Pelo mesmo WhatsApp, você pode pedir:</p>
+      <ul>
+        <li>a confirmação de que há tratamento de dados seus e o acesso a eles;</li>
+        <li>a correção de dados incompletos ou desatualizados;</li>
+        <li>a anonimização, o bloqueio ou a eliminação de dados desnecessários;</li>
+        <li>a portabilidade dos dados;</li>
+        <li>a informação sobre com quem os dados foram compartilhados;</li>
+        <li>a revogação de um consentimento dado.</li>
+      </ul>
+      <p>Você também pode reclamar à Autoridade Nacional de Proteção de Dados (ANPD).</p>
 
       <h2>Atualizações</h2>
       <p>Esta política pode mudar. Atualizada em dezembro de 2026.</p>
@@ -63,6 +88,15 @@ const jsonLd = [
   .prose h2 {
     margin-top: var(--space-4);
     font-size: 1.35rem;
+  }
+
+  .prose ul {
+    margin: 0 0 var(--space-2);
+    padding-left: 1.25rem;
+  }
+
+  .prose li {
+    margin-bottom: 0.4rem;
   }
 
   .prose h2:first-child {
